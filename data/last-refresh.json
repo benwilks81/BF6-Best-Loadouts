@@ -1,6 +1,6 @@
 {
-  "refreshedAt": "2026-12-07T03:15:01+00:00",
-  "lastCheckedAt": "2026-12-07T03:15:01+00:00",
+  "refreshedAt": "2026-12-14T03:15:04+00:00",
+  "lastCheckedAt": "2026-12-14T03:15:04+00:00",
   "changed": true,
   "source": "https://raw.githubusercontent.com/raymdl/BF6-Weapon-Analyzer/main/data/",
   "files": [
@@ -18,6 +18,6 @@
     "ammo.json",
     "unlocks.json"
   ],
-  "weaponCount": 68,
-  "embeddedBytes": 757426
+  "weaponCount": 69,
+  "embeddedBytes": 767058
 }

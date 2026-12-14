@@ -63,7 +63,8 @@
         "vssm": 0.6666667,
         "mk24": 0.6666667,
         "z84m": 0.6666667,
-        "rspr": 0.6666667
+        "rspr": 0.6666667,
+        "mk1mod0": 0.6666667
       },
       "magnification": 1.5,
       "weaponOverrides": {
@@ -414,7 +415,7 @@
     },
     {
       "id": "st_prism_5_00x",
-      "name": "ST Prisim 5.00x",
+      "name": "ST Prism 5.00x",
       "category": "std_optic",
       "pts": 10,
       "magnification": 5.0,
@@ -734,13 +735,6 @@
       "adsRecoilDecayMult": 1.2,
       "hipRecoilDecayMult": 1.2,
       "recoilDurationOverride": 0.05,
-      "weaponOverrides": {
-        "pp19": {
-          "adsRecoilDecayMult": 1,
-          "hipRecoilDecayMult": 1,
-          "recoilDurationOverride": null
-        }
-      },
       "pts": 20,
       "worldSpotMult": 0,
       "minimapSpotMult": 1
@@ -855,6 +849,9 @@
           "recoilDurationOverride": 0.066667,
           "recoilDecreaseTimeExponentAdd": -0.5,
           "name": "CQB Suppressor"
+        },
+        "mk1mod0": {
+          "weaponSwayMult": 1.5
         }
       },
       "pts": 30,
@@ -988,6 +985,7 @@
         "m4a1": 1,
         "m87a1": 1,
         "miniscout": 1,
+        "mk1mod0": 1,
         "mk24": 1,
         "nsw4": 1,
         "nvo228e": 1,
@@ -1098,6 +1096,7 @@
         "m4a1": 0,
         "m87a1": 0,
         "miniscout": 0,
+        "mk1mod0": 0,
         "mk24": 0,
         "nsw4": 0,
         "nvo228e": 0,
@@ -1237,6 +1236,7 @@
         "m4a1": 1,
         "m60": 1,
         "miniscout": 1,
+        "mk1mod0": 1,
         "mk24": 1,
         "nsw4": 1,
         "nvo228e": 1,
@@ -1303,7 +1303,8 @@
       "velTierMod": 1,
       "adsSpreadIncMult": 1,
       "adsTimeTierModByWeapon": {
-        "ef88": 1
+        "ef88": 1,
+        "mk1mod0": 1
       }
     },
     {
@@ -1749,6 +1750,12 @@
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
           "deployTimeTierShift": -1
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 1,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": -1,
+          "deployTimeTierShift": -1
         }
       }
     },
@@ -2073,6 +2080,12 @@
           "deployTimeTierShift": 0
         },
         "nsw4": {
+          "adsTimeTierMod": 0,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
@@ -2405,6 +2418,12 @@
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
           "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 0,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
         }
       }
     },
@@ -2733,6 +2752,12 @@
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
           "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 0,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
         }
       }
     },
@@ -3043,6 +3068,12 @@
           "adsMoveSpeedTierShift": 1,
           "sprintRecoveryTierShift": 0,
           "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 0,
+          "adsMoveSpeedTierShift": 1,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
         }
       }
     },
@@ -3349,6 +3380,12 @@
           "deployTimeTierShift": 0
         },
         "nsw4": {
+          "adsTimeTierMod": 0,
+          "adsMoveSpeedTierShift": 1,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 1,
           "sprintRecoveryTierShift": 0,
@@ -3687,6 +3724,12 @@
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
           "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 1,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
         }
       }
     },
@@ -4017,6 +4060,12 @@
           "deployTimeTierShift": 0
         },
         "nsw4": {
+          "adsTimeTierMod": 1,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
@@ -4355,6 +4404,12 @@
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
           "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 1,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
         }
       }
     },
@@ -4671,6 +4726,12 @@
           "adsMoveSpeedTierShift": 1,
           "sprintRecoveryTierShift": 0,
           "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 1,
+          "adsMoveSpeedTierShift": 1,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
         }
       }
     },
@@ -4981,6 +5042,12 @@
           "adsMoveSpeedTierShift": 1,
           "sprintRecoveryTierShift": 0,
           "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 1,
+          "adsMoveSpeedTierShift": 1,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
         }
       }
     },
@@ -5083,8 +5150,6 @@
           "deployTimeTierShift": -1
         },
         "mk24": {
-          "hipRecoilTierMod": 2,
-          "adsRecoilTierMod": 2,
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
@@ -5133,14 +5198,18 @@
           "deployTimeTierShift": -1
         },
         "z84m": {
-          "hipRecoilTierMod": 2,
-          "adsRecoilTierMod": 2,
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
           "deployTimeTierShift": -1
         },
         "nsw4": {
+          "adsTimeTierMod": 1,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": -1,
+          "deployTimeTierShift": -1
+        },
+        "mk1mod0": {
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
@@ -5384,6 +5453,12 @@
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
           "deployTimeTierShift": -1
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 1,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": -1,
+          "deployTimeTierShift": -1
         }
       }
     },
@@ -5616,8 +5691,6 @@
           "deployTimeTierShift": -1
         },
         "mk24": {
-          "hipRecoilTierMod": 3,
-          "adsRecoilTierMod": 3,
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
@@ -5690,14 +5763,18 @@
           "deployTimeTierShift": -1
         },
         "z84m": {
-          "hipRecoilTierMod": 3,
-          "adsRecoilTierMod": 3,
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
           "deployTimeTierShift": -1
         },
         "nsw4": {
+          "adsTimeTierMod": 1,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": -1,
+          "deployTimeTierShift": -1
+        },
+        "mk1mod0": {
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": -1,
@@ -6181,10 +6258,7 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 10
-          }
+          "deployTimeTierShift": 0
         },
         "grtcps": {
           "adsTimeTierMod": 0,
@@ -6304,10 +6378,7 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 10
-          }
+          "deployTimeTierShift": 0
         },
         "nvo228e": {
           "adsTimeTierMod": 0,
@@ -6349,12 +6420,15 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 10
-          }
+          "deployTimeTierShift": 0
         },
         "z84m": {
+          "adsTimeTierMod": 0,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
@@ -6394,11 +6468,7 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "drsiar": {
           "adsTimeTierMod": 0,
@@ -6410,11 +6480,7 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "grtcps": {
           "adsTimeTierMod": 0,
@@ -6534,11 +6600,7 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "nvo228e": {
           "adsTimeTierMod": 0,
@@ -6606,23 +6668,21 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "z84m": {
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "nsw4": {
+          "adsTimeTierMod": 0,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
@@ -6665,11 +6725,7 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "drsiar": {
           "adsTimeTierMod": 0,
@@ -6683,11 +6739,7 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "grtcps": {
           "adsTimeTierMod": 0,
@@ -6806,16 +6858,10 @@
           "deployTimeTierShift": 0
         },
         "mk24": {
-          "hipRecoilTierMod": 3,
-          "adsRecoilTierMod": 3,
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "nvo228e": {
           "adsTimeTierMod": 0,
@@ -6887,27 +6933,23 @@
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "z84m": {
+          "adsTimeTierMod": 0,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
+        },
+        "nsw4": {
           "hipRecoilTierMod": 3,
           "adsRecoilTierMod": 3,
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
-        "nsw4": {
-          "hipRecoilTierMod": 3,
-          "adsRecoilTierMod": 3,
+        "mk1mod0": {
           "adsTimeTierMod": 0,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
@@ -6948,11 +6990,7 @@
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "drsiar": {
           "adsTimeTierMod": 1,
@@ -6964,11 +7002,7 @@
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "grtcps": {
           "adsTimeTierMod": 1,
@@ -7088,11 +7122,7 @@
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "nvo228e": {
           "adsTimeTierMod": 1,
@@ -7160,23 +7190,21 @@
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "z84m": {
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
-          "deployTimeTierShift": 0,
-          "deployed": {
-            "recoilTierMod": 8,
-            "hipSpreadTierMod": -2
-          }
+          "deployTimeTierShift": 0
         },
         "nsw4": {
+          "adsTimeTierMod": 1,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
           "adsTimeTierMod": 1,
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
@@ -7739,6 +7767,12 @@
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
           "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 0,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
         }
       }
     },
@@ -8067,6 +8101,12 @@
           "adsMoveSpeedTierShift": 0,
           "sprintRecoveryTierShift": 0,
           "deployTimeTierShift": 0
+        },
+        "mk1mod0": {
+          "adsTimeTierMod": 0,
+          "adsMoveSpeedTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "deployTimeTierShift": 0
         }
       }
     }
@@ -8351,6 +8391,10 @@
         "nsw4": {
           "hipSpreadTierMod": -1,
           "movingAdsSpreadTierMod": 0
+        },
+        "mk1mod0": {
+          "hipSpreadTierMod": -1,
+          "movingAdsSpreadTierMod": 0
         }
       }
     },
@@ -8627,6 +8671,10 @@
         "nsw4": {
           "hipSpreadTierMod": -2,
           "movingAdsSpreadTierMod": 0
+        },
+        "mk1mod0": {
+          "hipSpreadTierMod": -2,
+          "movingAdsSpreadTierMod": 0
         }
       }
     },
@@ -8877,6 +8925,10 @@
           "movingAdsSpreadTierMod": 1
         },
         "nsw4": {
+          "hipSpreadTierMod": 0,
+          "movingAdsSpreadTierMod": 1
+        },
+        "mk1mod0": {
           "hipSpreadTierMod": 0,
           "movingAdsSpreadTierMod": 1
         }
@@ -9155,6 +9207,10 @@
         "nsw4": {
           "hipSpreadTierMod": -3,
           "movingAdsSpreadTierMod": 0
+        },
+        "mk1mod0": {
+          "hipSpreadTierMod": -3,
+          "movingAdsSpreadTierMod": 0
         }
       }
     },
@@ -9407,6 +9463,10 @@
         "nsw4": {
           "hipSpreadTierMod": -2,
           "movingAdsSpreadTierMod": 1
+        },
+        "mk1mod0": {
+          "hipSpreadTierMod": -2,
+          "movingAdsSpreadTierMod": 1
         }
       }
     },
@@ -9657,6 +9717,10 @@
           "movingAdsSpreadTierMod": 1
         },
         "nsw4": {
+          "hipSpreadTierMod": -3,
+          "movingAdsSpreadTierMod": 1
+        },
+        "mk1mod0": {
           "hipSpreadTierMod": -3,
           "movingAdsSpreadTierMod": 1
         }
@@ -22181,7 +22245,6 @@
         "mars_f_lpvo",
         "mc_co_lpvo",
         "mini_flex_1_00x",
-        "ngfc_lpvo",
         "osa_7_1_00x",
         "r_mr_1_00x",
         "su_230_lpvo",
@@ -24080,6 +24143,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -24089,6 +24156,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -24133,6 +24204,10 @@
             {
               "slot": "sight",
               "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
             },
             {
               "slot": "sight",
@@ -24570,6 +24645,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -24579,6 +24658,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -24623,6 +24706,10 @@
             {
               "slot": "sight",
               "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
             },
             {
               "slot": "sight",
@@ -25060,6 +25147,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -25069,6 +25160,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -25113,6 +25208,10 @@
             {
               "slot": "sight",
               "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
             },
             {
               "slot": "sight",
@@ -25558,6 +25657,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -25567,6 +25670,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -25614,6 +25721,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "pa_sl_2_50x"
+            },
+            {
+              "slot": "sight",
               "attachment": "1p88_variable"
             },
             {
@@ -25623,6 +25734,14 @@
             {
               "slot": "sight",
               "attachment": "pas_35_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "qmk_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "mgo_3_50x"
             },
             {
               "slot": "sight",
@@ -26029,6 +26148,14 @@
             },
             {
               "slot": "sight",
+              "attachment": "su_230_lpvo"
+            },
+            {
+              "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -26038,6 +26165,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -26085,6 +26216,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "pa_sl_2_50x"
+            },
+            {
+              "slot": "sight",
               "attachment": "1p88_variable"
             },
             {
@@ -26094,6 +26229,14 @@
             {
               "slot": "sight",
               "attachment": "pas_35_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "qmk_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "mgo_3_50x"
             },
             {
               "slot": "sight",
@@ -26248,10 +26391,6 @@
             {
               "slot": "sight",
               "attachment": "s_vps_6_00x"
-            },
-            {
-              "slot": "sight",
-              "attachment": "ssds_6_00x"
             },
             {
               "slot": "sight",
@@ -26512,6 +26651,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -26521,6 +26664,10 @@
             {
               "slot": "sight",
               "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p86_lpvo"
             },
             {
               "slot": "sight",
@@ -26565,6 +26712,10 @@
             {
               "slot": "sight",
               "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
             },
             {
               "slot": "sight",
@@ -29825,6 +29976,10 @@
             },
             {
               "slot": "sight",
+              "attachment": "th_rds_1_00x"
+            },
+            {
+              "slot": "sight",
               "attachment": "2pro_1_25x"
             },
             {
@@ -29882,6 +30037,10 @@
             {
               "slot": "sight",
               "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
             },
             {
               "slot": "sight",
@@ -31199,6 +31358,357 @@
         "sf_g2_5_00x",
         "st_prism_5_00x"
       ]
+    },
+    "mk1mod0": {
+      "muzzle": [
+        "sp_brake",
+        "dp_brake",
+        "comp_brake",
+        "linear_comp",
+        "flash_hider",
+        "flash_comp",
+        "std_supp",
+        "long_supp",
+        "light_supp",
+        "cqb_supp",
+        "compensator",
+        "hybrid_supp_l",
+        "hybrid_supp_s",
+        "hybrid_supp_k"
+      ],
+      "barrel": [
+        "basic",
+        "extended",
+        "light",
+        "ext_light"
+      ],
+      "barrelDef": "basic",
+      "grip": [
+        "slim_handstop",
+        "fold_vert",
+        "alloy_vert",
+        "ribbed_vert",
+        "6h64_vert",
+        "classic_vert",
+        "fold_stubby",
+        "ribbed_stubby",
+        "canted_stubby",
+        "stipp_stubby",
+        "lp_stubby",
+        "adj_angled",
+        "slim_angled",
+        "full_angled",
+        "bipod",
+        "ptt_grip_pod",
+        "qd_grip_pod",
+        "classic_grip_pod",
+        "actuated_module",
+        "rubberized_vert"
+      ],
+      "laser": [
+        "5mw_red",
+        "5mw_green",
+        "50mw_violet",
+        "50mw_green",
+        "50mw_blue",
+        "120mw_blue"
+      ],
+      "light": [
+        "ads_taclight",
+        "flashlight",
+        "hip_taclight",
+        "range_finder"
+      ],
+      "slots": {
+        "grip": {
+          "accepts": [
+            "grip"
+          ]
+        },
+        "laser": {
+          "accepts": [
+            "laser"
+          ]
+        },
+        "light": {
+          "accepts": [
+            "light"
+          ]
+        }
+      },
+      "sight": [
+        "iron",
+        "dvo_lpvo",
+        "mc_co_lpvo",
+        "mini_flex_1_00x",
+        "ngfc_lpvo",
+        "osa_7_1_00x",
+        "r_mr_1_00x",
+        "su_230_lpvo",
+        "th_rds_1_00x",
+        "2pro_1_25x",
+        "cq_rds_1_25x",
+        "ro_s_1_25x",
+        "1p86_lpvo",
+        "1p87_1_50x",
+        "grim_1_50x",
+        "rox_1_50x",
+        "su_123_1_50x",
+        "3vzr_1_75x",
+        "a_p2_1_75x",
+        "ro_m_1_75x",
+        "cco_2_00x",
+        "r4t_2_00x",
+        "sm_rifle_variable",
+        "bf_2m_2_50x",
+        "pa_sl_2_50x",
+        "1p88_variable",
+        "baker_3_00x",
+        "pas_35_3_00x",
+        "qmk_3_00x",
+        "mgo_3_50x",
+        "sdo_3_50x",
+        "pvq_31_4_00x",
+        "lds_4_50x",
+        "sf_g2_5_00x",
+        "st_prism_5_00x",
+        "s_vps_6_00x",
+        "ssds_6_00x",
+        "ts_hd_6_00x",
+        "lert_8_00x",
+        "nfx_8_00x",
+        "r_vps_10_00x"
+      ],
+      "dependencies": [
+        {
+          "slot": "accessory",
+          "attachment": "canted_irons",
+          "requiresAny": [
+            {
+              "slot": "sight",
+              "attachment": "mini_flex_1_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "osa_7_1_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "r_mr_1_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "2pro_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "cq_rds_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "ro_s_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p87_1_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "grim_1_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "rox_1_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "su_123_1_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "3vzr_1_75x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "a_p2_1_75x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "ro_m_1_75x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "cco_2_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "r4t_2_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "baker_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pas_35_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "qmk_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "mgo_3_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "sdo_3_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pvq_31_4_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "lds_4_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "sf_g2_5_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "st_prism_5_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "s_vps_6_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "lert_8_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "r_vps_10_00x"
+            }
+          ]
+        },
+        {
+          "slot": "accessory",
+          "attachment": "secondary_optic",
+          "requiresAny": [
+            {
+              "slot": "sight",
+              "attachment": "osa_7_1_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "2pro_1_25x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "1p87_1_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "grim_1_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "su_123_1_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "3vzr_1_75x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "ro_m_1_75x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "cco_2_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "r4t_2_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "bf_2m_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pa_sl_2_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "baker_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pas_35_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "qmk_3_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "mgo_3_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "sdo_3_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "pvq_31_4_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "lds_4_50x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "sf_g2_5_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "st_prism_5_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "s_vps_6_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "ssds_6_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "lert_8_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "nfx_8_00x"
+            },
+            {
+              "slot": "sight",
+              "attachment": "r_vps_10_00x"
+            }
+          ]
+        }
+      ]
     }
   },
   "WEAPON_ERGO": {
@@ -31604,6 +32114,14 @@
         "match_trigger",
         "buffer"
       ]
+    },
+    "mk1mod0": {
+      "avail": [
+        "rail_cover",
+        "mag_flare",
+        "mag_catch",
+        "buffer"
+      ]
     }
   },
   "WEAPON_ACCESSORY": {
@@ -31975,6 +32493,12 @@
       ]
     },
     "nsw4": {
+      "avail": [
+        "canted_irons",
+        "secondary_optic"
+      ]
+    },
+    "mk1mod0": {
       "avail": [
         "canted_irons",
         "secondary_optic"
@@ -32432,20 +32956,12 @@
           "pts": 5,
           "mag": 20,
           "adsTimeTierShift": 0,
-          "sprintRecoveryTierShift": 0,
+          "sprintRecoveryTierShift": -2,
           "adsMoveSpeedTierShift": -3,
-          "reloadSpeedTier": 0,
-          "suspectedGameBug": {
-            "field": "reloadSpeedTier",
-            "expectedWhenFixed": 1,
-            "expectedReloadSeconds": 2.183,
-            "observedReloadSeconds": 2.467,
-            "observedOn": "2026-07-20",
-            "note": "Named/described as a fast magazine but does not receive the 1.13 reload multiplier in game."
-          },
+          "reloadSpeedTier": 1,
           "movingAdsSpreadTierMod": 1,
           "weaponSwayMult": 0.6666667,
-          "deployTimeTierShift": 0
+          "deployTimeTierShift": -2
         },
         "53_rnd": {
           "name": "53 Rnd",
@@ -32878,14 +33394,14 @@
           "movingAdsSpreadTierMod": 0
         },
         "60_fast": {
-          "name": "60 Fast",
+          "name": "60 Agil",
           "pts": 10,
           "mag": 60,
           "adsTimeTierShift": 0,
           "adsMoveSpeedTierShift": 0,
-          "sprintRecoveryTierShift": -1,
+          "sprintRecoveryTierShift": 0,
           "reloadSpeedTier": 0,
-          "deployTimeTierShift": -1,
+          "deployTimeTierShift": 0,
           "movingAdsSpreadTierMod": 1
         },
         "100_rnd": {
@@ -33279,7 +33795,7 @@
         },
         "8_rnd": {
           "name": "8 Rnd",
-          "pts": 35,
+          "pts": 40,
           "mag": 8,
           "adsTimeTierShift": 0,
           "sprintRecoveryTierShift": 1,
@@ -36084,9 +36600,9 @@
             "headshot": 1.34,
             "limb": 0.84,
             "collateralMult": {
-              "standard": 1.0,
+              "standard": 0.750001,
               "penetration": 1.0,
-              "frangible": 1.0
+              "frangible": 0.666667
             }
           }
         },
@@ -36292,54 +36808,63 @@
       "sprintRecoveryBaseIndex": 6,
       "deployBaseIndex": 6,
       "deployTimeTable": "primary"
+    },
+    "mk1mod0": {
+      "defAds": 4,
+      "defAms": 7,
+      "def": "10_rnd",
+      "mags": {
+        "10_rnd": {
+          "name": "10 Rnd",
+          "pts": 5,
+          "mag": 10,
+          "adsTimeTierShift": 0,
+          "sprintRecoveryTierShift": -1,
+          "adsMoveSpeedTierShift": 0,
+          "reloadSpeedTier": 0,
+          "deployTimeTierShift": -1,
+          "movingAdsSpreadTierMod": 0
+        },
+        "15_rnd": {
+          "name": "15 Rnd",
+          "pts": 20,
+          "mag": 15,
+          "adsTimeTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "adsMoveSpeedTierShift": 1,
+          "reloadSpeedTier": 0,
+          "deployTimeTierShift": 0,
+          "movingAdsSpreadTierMod": 0
+        },
+        "20_rnd": {
+          "name": "20 Rnd",
+          "pts": 45,
+          "mag": 20,
+          "adsTimeTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "adsMoveSpeedTierShift": 1,
+          "reloadSpeedTier": 0,
+          "deployTimeTierShift": 0,
+          "movingAdsSpreadTierMod": 0
+        },
+        "10_fast": {
+          "name": "10 Fast",
+          "pts": 10,
+          "mag": 10,
+          "adsTimeTierShift": 0,
+          "sprintRecoveryTierShift": 0,
+          "adsMoveSpeedTierShift": 0,
+          "reloadSpeedTier": 1,
+          "deployTimeTierShift": 0,
+          "movingAdsSpreadTierMod": 0
+        }
+      },
+      "sprintRecoveryBaseIndex": 6,
+      "deployBaseIndex": 6,
+      "deployTimeTable": "primary"
     }
   },
   "GAME_BUGS": [
-    {
-      "ref": "2",
-      "slot": "ammo",
-      "attachments": [
-        "hollow_pt",
-        "frangible",
-        "penetration"
-      ],
-      "weapons": [
-        "m45a1"
-      ],
-      "metrics": [
-        "Collateral Mult"
-      ],
-      "note": "Also gets FMJ's penetration bonus, so collateral damage is higher."
-    },
-    {
-      "ref": "4",
-      "slot": "mag",
-      "attachments": [
-        "20_fast"
-      ],
-      "weapons": [
-        "pp19"
-      ],
-      "metrics": [
-        "Tac Reload"
-      ],
-      "note": "The promised faster reload isn't applied."
-    },
-    {
-      "ref": "6",
-      "slot": "muzzle",
-      "attachments": [
-        "flash_comp"
-      ],
-      "weapons": [
-        "pp19"
-      ],
-      "metrics": [
-        "Recoil Recovery",
-        "Recoil Duration"
-      ],
-      "note": "The promised recoil smoothing and recovery aren't applied."
-    },
     {
       "ref": "13",
       "slot": "ammo",
@@ -36370,44 +36895,12 @@
       "note": "The promised sway reduction isn't applied."
     },
     {
-      "ref": "20",
-      "slot": "mag",
-      "attachments": [
-        "1_rnd"
-      ],
-      "weapons": [
-        "elr40"
-      ],
-      "metrics": [
-        "Collateral Mult"
-      ],
-      "note": "The stat panel shows x0.00 past the end of its table; damage through a target is the full x1.00, as fired."
-    },
-    {
-      "ref": "21",
-      "slot": "grip",
-      "attachments": [
-        "adj_angled",
-        "full_angled"
-      ],
-      "weapons": [
-        "mk24",
-        "z84m"
-      ],
-      "metrics": [
-        "ADS Recoil/Shot"
-      ],
-      "note": "Reduces recoil by one step more than on other weapons."
-    },
-    {
       "ref": "21",
       "slot": "grip",
       "attachments": [
         "qd_grip_pod"
       ],
       "weapons": [
-        "mk24",
-        "z84m",
         "ef88",
         "m16a4",
         "nsw4",
@@ -36419,45 +36912,6 @@
         "ADS Recoil/Shot"
       ],
       "note": "Reduces recoil by one step more than on other weapons."
-    },
-    {
-      "ref": "25",
-      "slot": "grip",
-      "attachments": [
-        "bipod"
-      ],
-      "weapons": [
-        "mk24",
-        "ef88",
-        "z84m",
-        "vssm"
-      ],
-      "metrics": [
-        "Spread Inc/Shot",
-        "Hipfire Spread"
-      ],
-      "note": "The mounted spread benefits aren't applied; only the recoil reduction is."
-    },
-    {
-      "ref": "25",
-      "slot": "grip",
-      "attachments": [
-        "ptt_grip_pod",
-        "qd_grip_pod",
-        "classic_grip_pod"
-      ],
-      "weapons": [
-        "mk24",
-        "ef88",
-        "z84m",
-        "vssm",
-        "brod3",
-        "nsw4"
-      ],
-      "metrics": [
-        "Spread Inc/Shot"
-      ],
-      "note": "The mounted ADS spread benefit isn't applied; recoil and hipfire spread are."
     },
     {
       "ref": "27",
@@ -36488,6 +36942,20 @@
         "Recoil Recovery"
       ],
       "note": "The semi-auto recoil and recovery benefits aren't applied on this weapon."
+    },
+    {
+      "ref": "25",
+      "slot": "grip",
+      "attachments": [
+        "bipod"
+      ],
+      "weapons": [
+        "mk1mod0"
+      ],
+      "metrics": [
+        "Hipfire Spread"
+      ],
+      "note": "The mounted hipfire spread benefit isn't applied; only the recoil reduction is."
     }
   ]
 }
