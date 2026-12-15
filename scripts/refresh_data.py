@@ -511,7 +511,10 @@ def main() -> int:
         print(f"FAILED unlocks: {err}", file=sys.stderr)
         return 1
     changed = changed or unlocks_changed
-    changed = changed or refresh_changelog()
+    # Call first, then combine: "changed or refresh_changelog()" skipped the
+    # changelog whenever anything else had changed (nearly every run).
+    changelog_changed = refresh_changelog()
+    changed = changed or changelog_changed
     refresh_first_seen()
 
     if not changed and OUT_PATH.exists() and META_PATH.exists():
