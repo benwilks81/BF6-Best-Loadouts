@@ -1,32 +1,163 @@
 {
-  "id": "1.4.3.0",
-  "title": "Game Update 1.4.3.0",
-  "dateLabel": "14 Sep 2026",
-  "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-4-3-0",
+  "id": "2.1.3.0",
+  "title": "Game Update 2.1.3.0",
+  "dateLabel": "7 Dec 2026",
+  "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-2-1-3-0",
   "bullets": [
     {
-      "text": "Resolved an issue where the icon for the canted irons on the EF88 was misplaced",
+      "text": "Adjusted the Adjustable Angled, Full Angled, and QD Grip Pod attachments on the Mk 24 and Z84M so they no longer provide higher recoil reduction than intended.",
+      "weapons": [
+        "mk24",
+        "z84m"
+      ]
+    },
+    {
+      "text": "Adjusted the Customization menu camera position when viewing attachments on the Z84M and NSW4, and updated the position of the KTS100 Mk8 on the customization screen.",
+      "weapons": [
+        "z84m",
+        "nsw4",
+        "kts100"
+      ]
+    },
+    {
+      "text": "Adjusted the SGX, L110, M433, and P18 so they now use the intended 2D spot-on-fire distances.",
+      "weapons": [
+        "sgx",
+        "l110",
+        "m433",
+        "p18"
+      ]
+    },
+    {
+      "text": "Aiming down sights offset for non-Recon classes no longer applies to DMRs and is now restricted to bolt-action Sniper Rifles.",
       "weapons": null
     },
     {
-      "text": "Fixed an issue where match ammo for the M2010 and SVK had unintended amounts of damage reduction versus opponents in water.",
+      "text": "Aligned the Rail Cover ergonomics attachment icon on the M16A4.",
+      "weapons": [
+        "m16a4"
+      ]
+    },
+    {
+      "text": "Fixed a typo in the name of the ST Prism optic.",
       "weapons": null
     },
     {
-      "text": "Corrected issues related to weapon stats not updating correctly for the EF88, BROD and VSSM.",
+      "text": "Increased the attachment point cost of Synthetic Tip ammunition on the GGH-22 from 20 to 25 points.",
+      "weapons": [
+        "ggh22"
+      ]
+    },
+    {
+      "text": "Increased the attachment point cost of the 8-Shell Tube Magazine on the M1014 from 35 to 40 points, and restored its attachment icon.",
+      "weapons": [
+        "m1014"
+      ]
+    },
+    {
+      "text": "Moving forward while aiming and firing with CQB Sights (Folded Irons) on the PW7A2 no longer causes the camera to clip into the charging handle.",
+      "weapons": [
+        "pw7a2"
+      ]
+    },
+    {
+      "text": "Restored Bipod gun sway modifiers on the Z84M, Mk 24, NSW4, EF88, and VSSM.",
+      "weapons": [
+        "z84m",
+        "mk24",
+        "nsw4",
+        "ef88",
+        "vssm"
+      ]
+    },
+    {
+      "text": "The PA-SL 2.50x scope no longer applies its zoom level to underbarrel launchers, and its attachment icon is now aligned on the BROD 3.",
+      "weapons": [
+        "brod3"
+      ]
+    },
+    {
+      "text": "The QD Grip Pod on the L115 now applies the intended accuracy penalty when moving while aiming down sights.",
+      "weapons": [
+        "l115"
+      ]
+    },
+    {
+      "text": "The SSDS 6.00x Scope no longer obstructs the view of Canted Iron Sights on the Interdictor and MK1 MOD 0.",
+      "weapons": [
+        "interdictor",
+        "mk1mod0"
+      ]
+    },
+    {
+      "text": "Updated the Classic Grip Pod and QD Grip Pod on the L115 so they no longer share identical mobility stats.",
+      "weapons": [
+        "l115"
+      ]
+    },
+    {
+      "text": "Updated the Flash Compensator muzzle attachment on the PP-19 so it now applies its intended recoil smoothing benefit.",
+      "weapons": [
+        "pp19"
+      ]
+    },
+    {
+      "text": "Updated the GRT-BC weapon icon to reflect the handguard change when the Extended Barrel attachment is equipped.",
+      "weapons": [
+        "grtbc"
+      ]
+    },
+    {
+      "text": "Updated the M45A1 so non-FMJ ammunition attachments no longer apply FMJ stat modifiers.",
+      "weapons": [
+        "m45a1"
+      ]
+    },
+    {
+      "text": "Updated the Slim Angled Grip so it now applies the intended stat modifiers on Sniper Rifles (excluding the M2010 ESR).",
+      "weapons": [
+        "m2010esr"
+      ]
+    },
+    {
+      "text": "Weapons no longer clip into the camera during weapon inspection animations.",
       "weapons": null
     },
     {
-      "text": "Updated descriptions on several weapons, including mention of subsonic ammo, which is a default attribute on the M45A1 and vz.61.",
-      "weapons": null
+      "text": "ELR-40: Range Finder functionality now requires the Range Finder attachment to be equipped.",
+      "weapons": [
+        "elr40"
+      ]
     },
     {
-      "text": "The weight of the long and lightened suppressor in the L115 has been swapped.",
-      "weapons": null
+      "text": "ELR-40: Removed switch pads from several laser attachments to prevent clipping with scopes.",
+      "weapons": [
+        "elr40"
+      ]
     },
     {
-      "text": "Corrected an issue where Vertical Grips on RPKM and RPK-74M have an offset hand position when a laser or light is equipped.",
-      "weapons": null
+      "text": "ELR-40: Restored HUD icons for the Thermal 3.00x and Thermal 6.00x optics when equipped in custom loadouts.",
+      "weapons": [
+        "elr40"
+      ]
+    },
+    {
+      "text": "NSW4: Equipping the Single-Port Brake with certain underbarrel attachments no longer reduces weapon precision to 0.",
+      "weapons": [
+        "nsw4"
+      ]
+    },
+    {
+      "text": "NSW4: Increased the attachment point cost of Hollow Point ammunition from 15 to 20 points.",
+      "weapons": [
+        "nsw4"
+      ]
+    },
+    {
+      "text": "NSW4: Updated barrel attachments to display their player-facing names.",
+      "weapons": [
+        "nsw4"
+      ]
     }
   ]
 }
