@@ -403,6 +403,21 @@ def refresh_first_seen() -> None:
         print("first-seen: no new guns")
 
 
+def check_images() -> None:
+    """Log guns whose picture is missing on the image hosts.
+
+    Report only, never fatal: pictures are loaded by the pages from outside
+    sites, so a missing one must not block the data refresh.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        from check_images import check  # noqa: WPS433
+
+        check()
+    except Exception as err:  # noqa: BLE001
+        print(f"images: check failed ({err})", file=sys.stderr)
+
+
 def embed(refreshed_at: str) -> dict:
     weapons = validate_weapons(json.loads(safe_under(DATA_DIR, "weapons.json").read_text(encoding="utf-8")))
     attachments = validate_attachments(
@@ -516,6 +531,7 @@ def main() -> int:
     changelog_changed = refresh_changelog()
     changed = changed or changelog_changed
     refresh_first_seen()
+    check_images()
 
     if not changed and OUT_PATH.exists() and META_PATH.exists():
         prev = load_json(META_PATH, {})
