@@ -29,7 +29,9 @@ SYNC_PATHS=(
   data/unlocks.json
   data/changelog.json
   data/last-refresh.json
+  data/first-seen.json
   js/embedded-data.js
+  js/first-seen.js
 )
 
 /usr/bin/git add -- "${SYNC_PATHS[@]}"

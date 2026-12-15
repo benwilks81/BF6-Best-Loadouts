@@ -3,7 +3,7 @@
 
 Uses local files + ETag cache so unchanged upstream data is not re-downloaded
 or re-embedded. Run this after every game patch (new guns / attachments / stat
-changes), not only on the weekly timer — the browser always reads the local
+changes), not only on the daily timer — the browser always reads the local
 embedded copy.
 
 Security notes:
@@ -380,6 +380,25 @@ def refresh_changelog() -> bool:
     return True
 
 
+def refresh_first_seen() -> None:
+    """Record the first-seen date of any new gun (drives the "New" badge).
+
+    Non-fatal: a failure here must never block the data refresh.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        from first_seen import update  # noqa: WPS433
+
+        added = update()
+    except Exception as err:  # noqa: BLE001
+        print(f"first-seen: update failed ({err}) — keeping existing", file=sys.stderr)
+        return
+    if added:
+        print(f"first-seen: new guns {', '.join(added)}")
+    else:
+        print("first-seen: no new guns")
+
+
 def embed(refreshed_at: str) -> dict:
     weapons = validate_weapons(json.loads(safe_under(DATA_DIR, "weapons.json").read_text(encoding="utf-8")))
     attachments = validate_attachments(
@@ -489,6 +508,7 @@ def main() -> int:
         return 1
     changed = changed or unlocks_changed
     changed = changed or refresh_changelog()
+    refresh_first_seen()
 
     if not changed and OUT_PATH.exists() and META_PATH.exists():
         prev = load_json(META_PATH, {})

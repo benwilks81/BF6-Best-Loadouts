@@ -54,76 +54,13 @@
       },
     ],
   };
-  const IMG_BASE = 'https://media.battlefield6.gg/cdn-cgi/image/format=auto,quality=80,width=720/media/';
-  const META_IMG = 'https://img.battlefieldmeta.gg';
-  const IMG_CACHE_KEY = 'bf6-best-loadouts-img-cache-v4';
+  const COMMON = window.BF6_COMMON;
+  const IMG_CACHE_KEY = 'bf6-best-loadouts-img-cache-v5';
   const SOLDIER_IMG_SRC = './img/soldier-target.png';
   // BF6 infantry is ~1.8 m; aim point is upper chest / plate carrier.
   const SOLDIER_HEIGHT_M = 1.82;
   const SOLDIER_AIM_FROM_TOP = 0.30;
-  // Weapon art: battlefield6.gg media filenames, or full https URLs from battlefieldmeta.gg.
-  const IMAGE_FILES = {
-    m433: 'AssaultRifle-M433.png',
-    b36a4: 'AssaultRifle-B36A4.png',
-    sor556: 'AssaultRifle-SOR-556-Mk2.png',
-    ak4d: 'AssaultRifle-AK4D.png',
-    tr7: 'AssaultRifle-TR7.png',
-    kord6p67: 'AssaultRifle-KORD-6P67.png',
-    nvo228e: 'AssaultRifle-NVO-228E.png',
-    l85a3: 'AssaultRifle-L85A3.png',
-    ef88: `${META_IMG}/ef88/gunFullDisplay`,
-    vcr2: `${META_IMG}/vcr-2/gunFullDisplay`,
-    m16a4: `${META_IMG}/m16a4/gunFullDisplay`,
-    mk24: `${META_IMG}/mk-24/gunFullDisplay`,
-    m4a1: 'Carbine-M4A1.png',
-    m277: 'Carbine-M277.png',
-    ak205: 'Carbine-AK-205.png',
-    m417a2: 'Carbine-M417-A2.png',
-    grtbc: 'Carbine-GRT-BC.png',
-    qbz192: 'Carbine-QBZ-192.png',
-    sg553r: 'Carbine-SG-553R.png',
-    sor300sc: 'Carbine-SOR-300SC.png',
-    brod3: `${META_IMG}/brod-3/gunFullDisplay`,
-    sgx: 'SMG-SGX.png',
-    pw5a3: 'SMG-PW5A3.png',
-    pw7a2: 'SMG-PW7A2.png',
-    umg40: 'SMG-UMG-40.png',
-    usg90: 'SMG-USG-90.png',
-    kv9: 'SMG-KV9.png',
-    scw10: 'SMG-SCW-10.png',
-    sl9: 'SMG-SL9.png',
-    cz3a1: `${META_IMG}/cz3a1/gunFullDisplay`,
-    pp19: `${META_IMG}/pp-19/gunFullDisplay`,
-    rspr: `${META_IMG}/rspr/gunFullDisplay`,
-    l110: 'LMG-L110.png',
-    drsiar: 'LMG-DRS-IAR.png',
-    m60: 'LMG-M60.png',
-    rpkm: 'LMG-RPKM.png',
-    m123k: 'LMG-M123K.png',
-    m250: 'LMG-M250.png',
-    kts100: 'LMG-KTS100-MK8.png',
-    m240l: 'LMG-M240L.png',
-    m121a2: `${META_IMG}/m121-a2/gunFullDisplay`,
-    rpk74m: `${META_IMG}/rpk-74m/gunFullDisplay`,
-    z84m: `${META_IMG}/z84m/gunFullDisplay`,
-    m39emr: 'DMR-M39-EMR.png',
-    lmr27: 'DMR-LMR27.png',
-    svk86: 'DMR-SVK-86.png',
-    svdm: 'DMR-SVDM.png',
-    grtcps: `${META_IMG}/grt-cps/gunFullDisplay`,
-    vssm: `${META_IMG}/vssm/gunFullDisplay`,
-    m2010esr: 'Sniper%20Rifle-M2010-ESR.png',
-    sv98: 'Sniper%20Rifle-SV-98.png',
-    psr: 'Sniper%20Rifle-PSR.png',
-    miniscout: 'SniperRifle-Mini-Scout.png',
-    l115: `${META_IMG}/l115/gunFullDisplay`,
-    interdictor: `${META_IMG}/interdictor/gunFullDisplay`,
-    elr40: `${META_IMG}/elr-40/gunFullDisplay`,
-    m87a1: 'Shotgun-M87A1.png',
-    m1014: 'Shotgun-M1014.png',
-    ks18k: 'Shotgun-185KS-K.png',
-    db12: `${META_IMG}/db-12/gunFullDisplay`,
-  };
+  // Weapon art URLs live in js/weapon-common.js (shared with the gun grid).
 
   const imageUrlCache = loadImageCache();
 
@@ -167,6 +104,9 @@
     changelogList: document.getElementById('changelogList'),
     changelogLink: document.getElementById('changelogLink'),
     weaponTitle: document.getElementById('weaponTitle'),
+    weaponClass: document.getElementById('weaponClass'),
+    weaponNew: document.getElementById('weaponNew'),
+    weaponAdded: document.getElementById('weaponAdded'),
     weaponImage: document.getElementById('weaponImage'),
     weaponImageFallback: document.getElementById('weaponImageFallback'),
     weaponFallbackClass: document.getElementById('weaponFallbackClass'),
@@ -194,15 +134,14 @@
 
     const { weapons, attachments, balance, ammo, unlocks } = BF6_DATA;
 
-    state.weapons = weapons
-      .filter((w) => w && typeof w === 'object' && SAFE_ID.test(w.id) && w.cls !== 'Sidearm')
-      .map((w) => ({
-        ...w,
-        id: String(w.id),
-        name: String(w.name ?? w.id).slice(0, 80),
-        cls: String(w.cls ?? 'Unknown').slice(0, 40),
-        cal: w.cal == null ? '' : String(w.cal).slice(0, 32),
-      }));
+    state.weapons = COMMON.usableWeapons(weapons);
+    // This page shows one gun, named in the URL (gun.html?gun=<id>).
+    const urlGun = gunFromUrl();
+    if (!urlGun) {
+      location.replace('./index.html');
+      return;
+    }
+    state.weaponId = urlGun;
     state.attachments = attachments;
     state.unlocks = unlocks && typeof unlocks === 'object' ? unlocks : null;
     const ammoTypes = withAmmoDisplayNames(ammo?.AMMO ?? []);
@@ -240,6 +179,11 @@
     bind();
     syncReasonsLink();
     run();
+  }
+
+  function gunFromUrl() {
+    const id = new URLSearchParams(location.search).get('gun');
+    return id && state.weapons.some((w) => w.id === id) ? id : null;
   }
 
   function withAmmoDisplayNames(list) {
@@ -432,6 +376,7 @@
   }
 
   function renderWeaponList() {
+    if (!els.weaponList) return;
     const q = state.filter.trim().toLowerCase();
     const byClass = new Map();
     for (const w of state.weapons) {
@@ -491,15 +436,22 @@
   }
 
   function bind() {
-    els.weaponFilter.addEventListener('input', () => {
+    els.weaponFilter?.addEventListener('input', () => {
       state.filter = els.weaponFilter.value;
       renderWeaponList();
     });
 
-    els.weaponList.addEventListener('click', (event) => {
+    els.weaponList?.addEventListener('click', (event) => {
       const btn = event.target.closest('[data-weapon-id]');
       if (!btn) return;
       selectWeapon(btn.dataset.weaponId);
+    });
+
+    // Gun switcher: each gun has its own URL, so Back/Forward and shared links work.
+    els.weapon.addEventListener('change', () => selectWeapon(els.weapon.value));
+    window.addEventListener('popstate', () => {
+      const id = gunFromUrl();
+      if (id && id !== state.weaponId) selectWeapon(id, { push: false });
     });
 
     for (const el of [els.playerLevel, els.masteryLevel]) {
@@ -563,7 +515,7 @@
     }
 
     els.favToggle.addEventListener('click', toggleFavorite);
-    els.favList.addEventListener('click', (event) => {
+    els.favList?.addEventListener('click', (event) => {
       const removeBtn = event.target.closest('[data-remove-fav]');
       if (removeBtn) {
         removeFavorite(removeBtn.dataset.favWeapon);
@@ -582,10 +534,16 @@
     });
   }
 
-  function selectWeapon(id) {
+  function selectWeapon(id, { push = true } = {}) {
     if (!state.weapons.some((w) => w.id === id)) return;
     state.weaponId = id;
     els.weapon.value = id;
+    if (push) {
+      const url = new URL(location.href);
+      url.searchParams.set('gun', id);
+      history.pushState(null, '', url);
+    }
+    window.scrollTo({ top: 0 });
     renderWeaponList();
     syncReasonsLink();
     run();
@@ -625,20 +583,24 @@
     }
   }
 
-  function resolveImageUrl(file) {
-    if (!file) return null;
-    if (/^https?:\/\//i.test(file) || file.startsWith('data:')) return file;
-    return IMG_BASE + file;
-  }
-
   function weaponImageUrl(weapon) {
     const cached = imageUrlCache[weapon.id];
     if (cached) return cached;
-    return resolveImageUrl(IMAGE_FILES[weapon.id]);
+    return COMMON.weaponImageUrl(weapon, state.unlocks);
   }
 
   function showWeaponVisual(weapon) {
     els.weaponTitle.textContent = weapon.name;
+    document.title = `${weapon.name} · BF6 Best Loadouts`;
+    if (els.weaponClass) {
+      els.weaponClass.textContent = [weapon.cls, weapon.cal].filter(Boolean).join(' · ');
+    }
+    const isNew = COMMON.isNewWeapon(weapon.id);
+    if (els.weaponNew) els.weaponNew.hidden = !isNew;
+    if (els.weaponAdded) {
+      els.weaponAdded.hidden = !isNew;
+      els.weaponAdded.textContent = isNew ? `Added ${COMMON.formatAdded(weapon.id)}` : '';
+    }
     els.weaponFallbackClass.textContent = weapon.cls;
     els.weaponFallbackName.textContent = weapon.name;
     if (els.weaponFallbackNote) els.weaponFallbackNote.textContent = '';
@@ -1474,6 +1436,7 @@
   }
 
   function renderFavorites() {
+    if (!els.favorites || !els.favList) return;
     const has = state.favorites.length > 0;
     els.favorites.hidden = !has;
     if (!has) {

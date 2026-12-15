@@ -11,7 +11,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://media.battlefield6.gg https://img.battlefieldmeta.gg data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://media.battlefield6.gg https://img.battlefieldmeta.gg data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,154 +21,58 @@
       href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/styles.css?v=20260926e" />
+    <link rel="stylesheet" href="./css/styles.css?v=20261215a" />
   </head>
-  <body>
+  <body class="page-home">
     <div class="fx-scan" aria-hidden="true"></div>
     <div class="fx-vignette" aria-hidden="true"></div>
-    <main class="app">
-      <aside class="sidebar">
-        <header class="hero">
-          <div class="hud-corners" aria-hidden="true"></div>
+    <main class="home">
+      <header class="home-head">
+        <div class="home-title">
           <p class="brand">Battlefield 6</p>
           <h1>Best <span>Loadouts</span></h1>
-          <p>Select a gun. View range layouts plus hipfire, recoil, ADS, and stealth builds.</p>
-          <a class="reasons-link" id="reasonsLink" href="./why.html">Why these parts</a>
-          <div class="hero-rule" aria-hidden="true"></div>
-        </header>
-
-        <section class="favorites" id="favorites" hidden>
-          <h2>Favourites</h2>
-          <div class="fav-list" id="favList"></div>
-        </section>
-
-        <section class="levels" aria-label="Your levels">
-          <h2>Your levels</h2>
-          <div class="level-grid">
-            <label class="level-field" for="playerLevel">
-              <span>Player level</span>
-              <input id="playerLevel" type="number" min="1" step="1" value="50" inputmode="numeric" />
-            </label>
-            <label class="level-field" for="masteryLevel">
-              <span>Gun level</span>
-              <input id="masteryLevel" type="number" min="0" step="1" value="50" inputmode="numeric" />
-            </label>
-          </div>
-          <label class="level-check" for="includeChallenges">
-            <input id="includeChallenges" type="checkbox" />
-            <span>Include season / challenge attachments</span>
+          <p class="home-lead">Pick a gun to see its close, medium, long, hipfire, recoil, ADS and stealth builds.</p>
+        </div>
+        <div class="home-tools">
+          <label class="home-filter" for="gunFilter">
+            <span>Find a gun</span>
+            <input id="gunFilter" type="search" placeholder="Name, class or calibre" autocomplete="off" />
           </label>
-          <p class="level-hint">
-            Player and gun levels are not capped here. Attachment unlocks finish by gun level 50, but you can enter higher ranks. Season/challenge parts are never forced into a build — with the box ticked they can compete, and only show up if they win for that gun and layout.
-          </p>
-        </section>
+          <label class="home-level" for="playerLevel">
+            <span>Your player level</span>
+            <input id="playerLevel" type="number" min="1" step="1" value="50" inputmode="numeric" />
+          </label>
+        </div>
+      </header>
 
-        <section class="controls" aria-label="Weapon list">
-          <div class="field weapon-field">
-            <div class="weapon-heading">
-              <label for="weaponFilter">Guns</label>
-              <button type="button" id="favToggle" class="fav-btn" aria-pressed="false" title="Favourite this gun">
-                ☆ Favourite
-              </button>
-            </div>
-            <input
-              id="weaponFilter"
-              class="weapon-filter"
-              type="search"
-              placeholder="Filter guns…"
-              autocomplete="off"
-            />
-            <div class="weapon-list" id="weaponList" role="listbox" aria-label="Weapons"></div>
-            <select id="weapon" class="weapon-select-fallback" hidden></select>
-          </div>
-        </section>
+      <nav class="class-nav" id="classNav" aria-label="Weapon classes"></nav>
 
-        <p class="status" id="status">Loading…</p>
-        <p class="credit">
-          Data from
-          <a href="https://sym.gg/" target="_blank" rel="noopener noreferrer">sym.gg</a>
-          via
-          <a href="https://raymdl.github.io/BF6-Weapon-Analyzer/" target="_blank" rel="noopener noreferrer">raymdl</a>
-          · images / unlocks via battlefield6.gg / battlefieldmeta.gg
-          · <span id="dataAge">checking data age…</span>
-        </p>
+      <div class="gun-groups" id="gunGroups">
+        <p class="status">Loading guns…</p>
+      </div>
+
+      <aside class="changelog" id="changelog" aria-label="Latest weapon changes">
+        <div class="changelog-head">
+          <h2>Latest weapon changes</h2>
+          <p class="changelog-patch" id="changelogPatch"></p>
+        </div>
+        <ul class="changelog-list" id="changelogList"></ul>
+        <a class="changelog-link" id="changelogLink" href="#" target="_blank" rel="noopener noreferrer">Full patch notes</a>
       </aside>
 
-      <section class="detail" id="detail" aria-live="polite">
-        <aside class="changelog" id="changelog" aria-label="Latest weapon changes">
-          <div class="changelog-head">
-            <h2>Latest weapon changes</h2>
-            <p class="changelog-patch" id="changelogPatch"></p>
-          </div>
-          <ul class="changelog-list" id="changelogList"></ul>
-          <a
-            class="changelog-link"
-            id="changelogLink"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Full patch notes</a
-          >
-        </aside>
-        <div class="weapon-stage">
-          <div class="weapon-stage-frame">
-            <img
-              id="weaponImage"
-              class="weapon-image"
-              alt=""
-              hidden
-              decoding="async"
-              referrerpolicy="no-referrer"
-            />
-            <div id="weaponImageFallback" class="weapon-fallback" aria-hidden="true">
-              <span class="weapon-fallback-class" id="weaponFallbackClass"></span>
-              <strong id="weaponFallbackName"></strong>
-              <span class="weapon-fallback-note" id="weaponFallbackNote"></span>
-            </div>
-          </div>
-          <div class="weapon-stage-meta">
-            <h2 id="weaponTitle">Select a gun</h2>
-            <ul class="weapon-stat-list" id="weaponMeta"></ul>
-            <p class="weapon-unlock-note" id="weaponUnlockNote" hidden></p>
-          </div>
-          <figure class="spread-viz" id="spreadViz">
-            <div class="spread-viz-head">
-              <div>
-                <h3>Shot grouping</h3>
-                <p class="spread-viz-caption" id="spreadVizCaption">How a stock mag dump looks on a soldier at 25 m.</p>
-              </div>
-              <div class="spread-viz-controls">
-                <div class="spread-viz-modes" role="group" aria-label="Aim mode">
-                  <button type="button" class="spread-mode is-on" data-spread-aim="ads" aria-pressed="true">ADS</button>
-                  <button type="button" class="spread-mode" data-spread-aim="hip" aria-pressed="false">Hipfire</button>
-                </div>
-                <div class="spread-viz-modes" role="group" aria-label="Distance">
-                  <button type="button" class="spread-mode" data-spread-range="12" aria-pressed="false">12 m</button>
-                  <button type="button" class="spread-mode is-on" data-spread-range="25" aria-pressed="true">25 m</button>
-                  <button type="button" class="spread-mode" data-spread-range="50" aria-pressed="false">50 m</button>
-                  <button type="button" class="spread-mode" data-spread-range="75" aria-pressed="false">75 m</button>
-                </div>
-                <div class="spread-viz-modes" role="group" aria-label="Burst length">
-                  <button type="button" class="spread-mode is-on" data-spread-burst="ttk" aria-pressed="true">Kill window</button>
-                  <button type="button" class="spread-mode" data-spread-burst="dump" aria-pressed="false">Full dump</button>
-                </div>
-              </div>
-            </div>
-            <canvas id="spreadCanvas" class="spread-canvas" width="720" height="420" aria-label="Bullet spread visualization"></canvas>
-            <p class="spread-viz-legend">
-              <span class="spread-swatch is-early"></span> first shots
-              <span class="spread-swatch is-late"></span> later shots (bloom + climb)
-              <span class="spread-viz-hint">Uncompensated — no mouse pull-down. Later shots climb off the figure; that is recoil, not bloom.</span>
-            </p>
-          </figure>
-        </div>
-        <div class="results" id="results"></div>
-      </section>
+      <p class="credit">
+        Data from
+        <a href="https://sym.gg/" target="_blank" rel="noopener noreferrer">sym.gg</a>
+        via
+        <a href="https://raymdl.github.io/BF6-Weapon-Analyzer/" target="_blank" rel="noopener noreferrer">raymdl</a>
+        · images / unlocks via battlefield6.gg / battlefieldmeta.gg
+        · <span id="dataAge">checking data age…</span>
+      </p>
     </main>
 
     <script src="./js/embedded-data.js?v=20261114a"></script>
-    <script src="./js/stats.js?v=20260926b"></script>
-    <script src="./js/optimizer.js?v=20261114a"></script>
-    <script src="./js/app.js?v=20261114a"></script>
+    <script src="./js/first-seen.js?v=20261215a"></script>
+    <script src="./js/weapon-common.js?v=20261215a"></script>
+    <script src="./js/home.js?v=20261215a"></script>
   </body>
 </html>

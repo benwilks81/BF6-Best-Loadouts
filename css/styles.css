@@ -1861,3 +1861,593 @@ body::before {
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+/* ==========================================================================
+   Gun grid (index.html) and gun page (gun.html) — Dec 2026
+   ========================================================================== */
+
+/* Keyboard focus: one clear ring in the accent colour on every control. */
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.badge-new {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  background: var(--accent);
+  color: #0a0d11;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge-new[hidden] {
+  display: none;
+}
+
+.badge-fav {
+  color: var(--accent);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* ---------- Home: gun grid ---------- */
+
+.home,
+.gunpage {
+  position: relative;
+  z-index: 1;
+  width: min(1440px, calc(100% - 1.5rem));
+  margin: 0 auto;
+  padding: 1.25rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.home-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-title h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  letter-spacing: 0.04em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.home-title h1 span {
+  color: var(--accent);
+}
+
+.home-lead {
+  margin: 0.5rem 0 0;
+  max-width: 34rem;
+  color: var(--muted);
+}
+
+.home-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.home-filter,
+.home-level,
+.gun-switch {
+  display: grid;
+  gap: 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.home-filter input,
+.home-level input,
+.gun-switch select {
+  min-height: 2.6rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  background: #0a0e13;
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font);
+  font-size: 1rem;
+}
+
+.home-filter input {
+  width: min(22rem, 80vw);
+}
+
+.home-level input {
+  width: 7.5rem;
+}
+
+.class-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.class-nav a {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(7, 9, 12, 0.6);
+}
+
+.class-nav a span {
+  color: var(--muted);
+  font-weight: 500;
+  margin-left: 0.2rem;
+}
+
+.class-nav a:hover {
+  border-color: var(--accent);
+}
+
+.gun-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.gun-group {
+  scroll-margin-top: 1rem;
+}
+
+.gun-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.gun-group-head h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#group-new .gun-group-head h2 {
+  color: var(--accent);
+}
+
+.gun-group-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.gun-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 0.75rem;
+}
+
+.gun-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(18, 24, 32, 0.95), rgba(9, 12, 16, 0.98));
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.gun-card:hover {
+  border-color: var(--accent);
+  background-color: rgba(255, 106, 0, 0.06);
+}
+
+.gun-card-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 7;
+  padding: 0.6rem 0.9rem;
+  background: radial-gradient(ellipse at 50% 75%, rgba(255, 106, 0, 0.1), transparent 60%);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  overflow: hidden;
+}
+
+.gun-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.5));
+}
+
+.gun-card-noart {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.gun-card-art.is-missing img {
+  display: none;
+}
+
+.gun-card-art.is-missing .gun-card-noart {
+  display: block;
+}
+
+.gun-card-body {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.6rem 0.75rem 0.7rem;
+}
+
+.gun-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gun-card-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.gun-card-meta {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.gun-card-unlock {
+  font-size: 0.82rem;
+  color: color-mix(in srgb, var(--accent) 65%, var(--ink));
+}
+
+.gun-card-unlock.is-locked {
+  color: #e2a35a;
+}
+
+.gun-card.is-locked .gun-card-art img {
+  opacity: 0.5;
+  filter: grayscale(0.7);
+}
+
+.page-home .changelog {
+  margin-top: 0.5rem;
+}
+
+.page-home .credit,
+.page-gun .credit {
+  font-size: 0.78rem;
+}
+
+/* ---------- Gun page ---------- */
+
+.gun-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.back-link {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.45rem 0;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.gun-switch {
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gun-switch select {
+  min-width: 13rem;
+}
+
+.gun-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  grid-template-areas:
+    "art info"
+    "stats stats";
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(18, 24, 32, 0.92), rgba(7, 9, 12, 0.96));
+}
+
+.gun-hero-art {
+  grid-area: art;
+  display: grid;
+  place-items: center;
+  min-height: clamp(220px, 34vw, 460px);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: radial-gradient(ellipse at 50% 70%, rgba(255, 106, 0, 0.14), transparent 60%);
+}
+
+.gun-hero-art .weapon-image {
+  width: 100%;
+  max-width: 1000px;
+  max-height: 420px;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.55));
+}
+
+.gun-hero-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.25rem 1.4rem;
+  border-left: 1px solid var(--line);
+}
+
+.gun-hero-class {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.gun-hero-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.gun-hero-title h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  letter-spacing: 0.03em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.gun-hero-title .badge-new {
+  font-size: 0.9rem;
+  padding: 0.2rem 0.55rem;
+}
+
+.gun-hero-added {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.gun-hero-added[hidden] {
+  display: none;
+}
+
+.gun-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.gun-hero-actions .reasons-link {
+  margin-top: 0;
+}
+
+.gun-hero-actions .fav-btn,
+.gun-hero-actions .reasons-link {
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+/* Stats as one row of figures under the picture. */
+.gun-hero .weapon-stat-list {
+  grid-area: stats;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.gun-hero .weapon-stat-list li {
+  grid-template-columns: 1fr;
+  gap: 0.15rem;
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  border-right: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: transparent;
+}
+
+.gun-hero .weapon-stat-list li::before {
+  display: none;
+}
+
+.gun-hero .weapon-stat-list span {
+  font-size: 0.75rem;
+}
+
+.gun-hero .weapon-stat-list strong {
+  font-size: 1.05rem;
+}
+
+.levels-bar {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: end;
+  gap: 0.6rem 1.25rem;
+  padding: 0.8rem 1rem;
+}
+
+.levels-bar h2 {
+  margin: 0;
+  align-self: center;
+}
+
+.levels-bar .level-grid {
+  grid-template-columns: repeat(2, 8rem);
+}
+
+.levels-bar .level-check {
+  margin: 0;
+  align-self: center;
+}
+
+.level-help {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.level-help summary {
+  cursor: pointer;
+}
+
+.level-help[open] {
+  grid-column: 1 / -1;
+}
+
+.page-gun .status:empty {
+  display: none;
+}
+
+.page-gun .spread-viz {
+  border: 1px solid var(--line);
+}
+
+.page-gun .spread-viz-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .gun-hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "art"
+      "info"
+      "stats";
+  }
+
+  .gun-hero-info {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .levels-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .levels-bar .level-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gun-switch {
+    grid-auto-flow: row;
+    width: 100%;
+  }
+
+  .gun-switch select {
+    width: 100%;
+  }
+
+  .home-tools,
+  .home-filter,
+  .home-filter input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1100px) {
+  .page-gun .results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-gun .results {
+    grid-template-columns: 1fr;
+  }
+
+  .gun-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .gun-card-name {
+    font-size: 1.1rem;
+  }
+
+  .gun-card-body {
+    padding: 0.5rem 0.55rem 0.6rem;
+  }
+
+  .gun-card-meta {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gun-card {
+    transition: none;
+  }
+}
+
+/* The placeholder must disappear once the weapon art loads. */
+.weapon-fallback[hidden] {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .spread-viz-head {
+    flex-direction: column;
+  }
+
+  .spread-viz-controls,
+  .spread-viz-modes {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    flex-shrink: 1;
+  }
+}

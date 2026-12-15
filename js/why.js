@@ -256,6 +256,11 @@
       if (includeChallenges) url.searchParams.set('challenges', '1');
       else url.searchParams.delete('challenges');
       history.replaceState(null, '', url);
+      const back = document.querySelector('.reasons-back');
+      if (back) {
+        back.href = `./gun.html?gun=${encodeURIComponent(weapon.id)}`;
+        back.textContent = `← ${weapon.name} loadouts`;
+      }
       render(weapon, balanceTables);
     };
     els.gun.addEventListener('change', show);

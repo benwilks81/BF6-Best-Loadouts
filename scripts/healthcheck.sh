@@ -10,6 +10,7 @@ ATTEMPTS=3
 PATHS=(
   "/"
   "/index.html"
+  "/gun.html"
   "/js/app.js"
   "/js/embedded-data.js"
   "/css/styles.css"

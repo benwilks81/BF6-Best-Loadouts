@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BF6 Best Loadouts</title>
+    <meta
+      name="description"
+      content="Best close, medium, long, hipfire, recoil, ADS, and stealth attachment layouts for this Battlefield 6 gun."
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://media.battlefield6.gg https://img.battlefieldmeta.gg data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://media.battlefield6.gg" crossorigin />
+    <link rel="preconnect" href="https://img.battlefieldmeta.gg" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css?v=20261215a" />
+  </head>
+  <body class="page-gun">
+    <div class="fx-scan" aria-hidden="true"></div>
+    <div class="fx-vignette" aria-hidden="true"></div>
+    <main class="gunpage">
+      <nav class="gun-topbar" aria-label="Gun navigation">
+        <a class="back-link" href="./index.html">← All guns</a>
+        <label class="gun-switch" for="weapon">
+          <span>Switch gun</span>
+          <select id="weapon"></select>
+        </label>
+      </nav>
+
+      <div class="detail" id="detail">
+        <header class="gun-hero">
+          <div class="gun-hero-art">
+            <img
+              id="weaponImage"
+              class="weapon-image"
+              alt=""
+              hidden
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+            <div id="weaponImageFallback" class="weapon-fallback" aria-hidden="true">
+              <span class="weapon-fallback-class" id="weaponFallbackClass"></span>
+              <strong id="weaponFallbackName"></strong>
+              <span class="weapon-fallback-note" id="weaponFallbackNote"></span>
+            </div>
+          </div>
+          <div class="gun-hero-info">
+            <p class="gun-hero-class" id="weaponClass"></p>
+            <div class="gun-hero-title">
+              <h1 id="weaponTitle">Loading…</h1>
+              <span class="badge-new" id="weaponNew" hidden>New</span>
+            </div>
+            <p class="gun-hero-added" id="weaponAdded" hidden></p>
+            <p class="weapon-unlock-note" id="weaponUnlockNote" hidden></p>
+            <div class="gun-hero-actions">
+              <button type="button" id="favToggle" class="fav-btn" aria-pressed="false">☆ Favourite</button>
+              <a class="reasons-link" id="reasonsLink" href="./why.html">Why these parts</a>
+            </div>
+          </div>
+          <ul class="weapon-stat-list" id="weaponMeta"></ul>
+        </header>
+
+        <section class="levels levels-bar" aria-label="Your levels">
+          <h2>Your levels</h2>
+          <div class="level-grid">
+            <label class="level-field" for="playerLevel">
+              <span>Player level</span>
+              <input id="playerLevel" type="number" min="1" step="1" value="50" inputmode="numeric" />
+            </label>
+            <label class="level-field" for="masteryLevel">
+              <span>Gun level</span>
+              <input id="masteryLevel" type="number" min="0" step="1" value="50" inputmode="numeric" />
+            </label>
+          </div>
+          <label class="level-check" for="includeChallenges">
+            <input id="includeChallenges" type="checkbox" />
+            <span>Include season / challenge attachments</span>
+          </label>
+          <details class="level-help">
+            <summary>How levels work</summary>
+            <p class="level-hint">
+              Player and gun levels are not capped here. Attachment unlocks finish by gun level 50, but you can enter higher ranks. Season/challenge parts are never forced into a build — with the box ticked they can compete, and only show up if they win for that gun and layout.
+            </p>
+          </details>
+        </section>
+
+        <p class="status" id="status" role="status">Loading…</p>
+
+        <div class="results" id="results" aria-live="polite"></div>
+
+        <figure class="spread-viz" id="spreadViz">
+          <div class="spread-viz-head">
+            <div>
+              <h2>Shot grouping</h2>
+              <p class="spread-viz-caption" id="spreadVizCaption">How a stock mag dump looks on a soldier at 25 m.</p>
+            </div>
+            <div class="spread-viz-controls">
+              <div class="spread-viz-modes" role="group" aria-label="Aim mode">
+                <button type="button" class="spread-mode is-on" data-spread-aim="ads" aria-pressed="true">ADS</button>
+                <button type="button" class="spread-mode" data-spread-aim="hip" aria-pressed="false">Hipfire</button>
+              </div>
+              <div class="spread-viz-modes" role="group" aria-label="Distance">
+                <button type="button" class="spread-mode" data-spread-range="12" aria-pressed="false">12 m</button>
+                <button type="button" class="spread-mode is-on" data-spread-range="25" aria-pressed="true">25 m</button>
+                <button type="button" class="spread-mode" data-spread-range="50" aria-pressed="false">50 m</button>
+                <button type="button" class="spread-mode" data-spread-range="75" aria-pressed="false">75 m</button>
+              </div>
+              <div class="spread-viz-modes" role="group" aria-label="Burst length">
+                <button type="button" class="spread-mode is-on" data-spread-burst="ttk" aria-pressed="true">Kill window</button>
+                <button type="button" class="spread-mode" data-spread-burst="dump" aria-pressed="false">Full dump</button>
+              </div>
+            </div>
+          </div>
+          <canvas id="spreadCanvas" class="spread-canvas" width="720" height="420" aria-label="Bullet spread visualization"></canvas>
+          <p class="spread-viz-legend">
+            <span class="spread-swatch is-early"></span> first shots
+            <span class="spread-swatch is-late"></span> later shots (bloom + climb)
+            <span class="spread-viz-hint">Uncompensated — no mouse pull-down. Later shots climb off the figure; that is recoil, not bloom.</span>
+          </p>
+        </figure>
+      </div>
+
+      <p class="credit">
+        Data from
+        <a href="https://sym.gg/" target="_blank" rel="noopener noreferrer">sym.gg</a>
+        via
+        <a href="https://raymdl.github.io/BF6-Weapon-Analyzer/" target="_blank" rel="noopener noreferrer">raymdl</a>
+        · images / unlocks via battlefield6.gg / battlefieldmeta.gg
+        · <span id="dataAge">checking data age…</span>
+      </p>
+    </main>
+
+    <script src="./js/embedded-data.js?v=20261114a"></script>
+    <script src="./js/first-seen.js?v=20261215a"></script>
+    <script src="./js/weapon-common.js?v=20261215a"></script>
+    <script src="./js/stats.js?v=20260926b"></script>
+    <script src="./js/optimizer.js?v=20261114a"></script>
+    <script src="./js/app.js?v=20261215a"></script>
+  </body>
+</html>
