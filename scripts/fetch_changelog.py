@@ -2,9 +2,13 @@
 """Discover and fetch the latest BF6 game-update patch notes from ea.com.
 
 The version is fluid: starting from the newest version we know about (hub page
-links plus the previously saved changelog), we probe upward (x.y.z.w+1,
-x.y.z+1.0, x.y+1.0.0, x+1.0.0.0) until no newer article exists. EA returns a
+links plus the previously saved changelog), we probe upward until no newer
+article exists. EA skips numbers (1.4.3.0 was followed by 2.1.1.0), so each
+step tries a small grid of nearby versions, not just the next one. EA returns a
 real 404 for updates that don't exist, so probing is reliable.
+
+Each weapon note is tagged with the ids of the guns it names, using the names
+in data/weapons.json, so the gun pages can show the notes for that gun.
 
 Security notes (same posture as refresh_data.py):
 - Only https://www.ea.com is fetched; redirects off-host are rejected.
@@ -16,15 +20,18 @@ from __future__ import annotations
 import html as html_mod
 import json
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
 from datetime import datetime
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANGELOG_PATH = ROOT / "data" / "changelog.json"
+WEAPONS_PATH = ROOT / "data" / "weapons.json"
 
 ALLOWED_HOST = "www.ea.com"
 NEWS_BASE = f"https://{ALLOWED_HOST}/games/battlefield/battlefield-6/news"
@@ -34,13 +41,19 @@ USER_AGENT = (
     "Chrome/128.0 Safari/537.36"
 )
 MAX_HTML_BYTES = 4 * 1024 * 1024
-MAX_PROBES = 12
-MAX_BULLETS = 6
-MAX_BULLET_CHARS = 180
-# Section header that marks weapon notes inside the CHANGELOG block.
-WEAPON_HEADER = re.compile(r"<strong[^>]*>\s*WEAPONS\s*</strong>", re.I)
-# Any ALL-CAPS category header (PLAYER, VEHICLES, GADGETS, MAPS &amp; MODES…).
-CATEGORY_HEADER = re.compile(r"<strong[^>]*>\s*([A-Z][A-Z &;]{2,30})\s*</strong>")
+MAX_PROBES = 80
+MAX_BULLETS = 60
+MAX_BULLET_CHARS = 280
+# Section header that marks weapon notes inside the CHANGELOG block
+# ("WEAPONS" in older notes, "WEAPONS:" since 2.x).
+WEAPON_HEADER = re.compile(r"<strong[^>]*>\s*WEAPONS\s*:?\s*</strong>", re.I)
+# Top-level categories that end the WEAPONS section. Gun names are also bold
+# capitals (BROD3, PSR), so only these words (or a header with "&") count.
+CATEGORY_WORDS = {
+    "PLAYER", "SOLDIER", "VEHICLES", "GADGETS", "PROGRESSION", "SETTINGS", "PORTAL",
+    "AUDIO", "COMPETITIVE", "GAMEPLAY", "GENERAL", "MAPS", "MODES", "REDSEC",
+    "NETWORKING", "STABILITY", "PERFORMANCE", "CONSOLE", "PC", "ACCESSIBILITY", "SQUADS",
+}
 
 
 class HostLimitedRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -97,7 +110,7 @@ def hub_versions() -> list[tuple[int, ...]]:
     try:
         page = fetch(NEWS_BASE)
     except Exception as err:  # noqa: BLE001
-        print(f"changelog: hub fetch failed ({err}); continuing with known version")
+        print(f"changelog: hub fetch failed ({err}); continuing with known version", file=sys.stderr)
         return []
     if not page:
         return []
@@ -110,8 +123,14 @@ def hub_versions() -> list[tuple[int, ...]]:
 
 
 def next_candidates(v: tuple[int, ...]) -> list[tuple[int, ...]]:
+    """Nearby newer versions, smallest first. Covers skipped numbers such as
+    1.4.3.0 -> 2.1.1.0 (no 1.5.x or 2.0.x was ever published)."""
     a, b, c, d = v
-    return [(a, b, c, d + 1), (a, b, c + 1, 0), (a, b + 1, 0, 0), (a + 1, 0, 0, 0)]
+    cands = {(a, b, c, d + 1), (a, b, c, d + 2), (a, b, c, d + 5)}
+    cands |= {(a, b, c + i, 0) for i in range(1, 4)}
+    cands |= {(a, b + i, j, 0) for i in range(1, 3) for j in range(0, 4)}
+    cands |= {(a + 1, i, j, 0) for i in range(0, 3) for j in range(0, 4)}
+    return sorted(x for x in cands if x > v)
 
 
 def article_exists(version: tuple[int, ...]) -> str | None:
@@ -137,7 +156,11 @@ def discover_latest(start: tuple[int, ...]) -> tuple[tuple[int, ...], str] | Non
         for cand in next_candidates(best):
             probes += 1
             time.sleep(0.3)  # be polite
-            page = article_exists(cand)
+            try:
+                page = article_exists(cand)
+            except Exception as err:  # noqa: BLE001
+                print(f"changelog: probe {cand} failed ({err})", file=sys.stderr)
+                continue
             if page is not None:
                 best, best_page = cand, page
                 moved = True
@@ -155,27 +178,159 @@ def strip_tags(fragment: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+class _WeaponSection(HTMLParser):
+    """Collect weapon notes from the HTML that follows the WEAPONS header.
+
+    Notes come as leaf <li> items. A gun can head a group of notes in three
+    ways, all seen in EA's notes: <p><em>NSW4</em></p> or <p><strong>BROD3</strong></p>
+    before a <ul>, or <li><strong>Z84M</strong><ul>...</ul></li>. Those headings are
+    kept as a prefix ("NSW4: ...") so each note says which gun it is about.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.notes: list[str] = []
+        self.done = False
+        self._p_text: list[str] | None = None
+        self._p_only_emph = True
+        self._emph = 0
+        self._heading = ""  # from <p><em>X</em></p>, applies to the next <ul>
+        self._li_stack: list[dict] = []
+        self._ul_heading: list[str] = []
+
+    def handle_starttag(self, tag, attrs):  # noqa: ANN001
+        if self.done:
+            return
+        if tag == "p":
+            self._p_text, self._p_only_emph = [], True
+        elif tag in ("em", "strong", "b", "i"):
+            self._emph += 1
+        elif tag == "ul":
+            parent = self._li_stack[-1] if self._li_stack else None
+            if parent is not None:
+                parent["has_ul"] = True
+                raw = "".join(parent["text"])
+                head = _clean_heading(raw) if _looks_like_gun(raw) else ""
+            else:
+                head = self._heading
+            self._ul_heading.append(head)
+        elif tag == "li":
+            self._li_stack.append({"text": [], "has_ul": False})
+
+    def handle_endtag(self, tag):  # noqa: ANN001
+        if self.done:
+            return
+        if tag in ("em", "strong", "b", "i"):
+            self._emph = max(0, self._emph - 1)
+        elif tag == "p" and self._p_text is not None:
+            text = _squash("".join(self._p_text))
+            self._p_text = None
+            if not text:
+                return
+            if _is_category(text):
+                self.done = True
+            elif self._p_only_emph and _looks_like_gun(text):
+                self._heading = _clean_heading(text)
+        elif tag == "ul":
+            if self._ul_heading:
+                self._ul_heading.pop()
+            if not self._li_stack:
+                self._heading = ""
+        elif tag == "li" and self._li_stack:
+            item = self._li_stack.pop()
+            if item["has_ul"]:
+                return
+            text = _squash("".join(item["text"]))
+            if len(text) < 10 or text.lower().startswith("developer comment"):
+                return
+            head = next((h for h in reversed(self._ul_heading) if h), "")
+            if head and head.lower() not in text.lower()[: len(head) + 2]:
+                text = f"{head}: {text}"
+            self.notes.append(text[:MAX_BULLET_CHARS])
+
+    def handle_data(self, data):  # noqa: ANN001
+        if self.done:
+            return
+        if self._li_stack:
+            self._li_stack[-1]["text"].append(data)
+        if self._p_text is not None:
+            self._p_text.append(data)
+            if data.strip() and not self._emph:
+                self._p_only_emph = False
+
+
+def _squash(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _clean_heading(text: str) -> str:
+    """'Interdictor Balance Updates:' -> 'Interdictor'."""
+    t = _squash(text).rstrip(":").strip()
+    t = re.sub(r"\s+(balance\s+)?(updates?|changes)$", "", t, flags=re.I)
+    return t[:40]
+
+
+def _looks_like_gun(text: str) -> bool:
+    """A group heading that names a gun ("NSW4", "Mini Scout:"), not a
+    sentence or a section title such as "Weapon & Attachment Balance Updates"."""
+    t = _clean_heading(text)
+    return 2 <= len(t) <= 20 and len(t.split()) <= 3
+
+
+def _is_category(text: str) -> bool:
+    t = text.rstrip(":").strip()
+    if not t or t != t.upper() or not re.fullmatch(r"[A-Z &]{2,30}", t):
+        return False
+    return "&" in t or t in CATEGORY_WORDS
+
+
 def extract_bullets(page: str) -> list[str]:
-    """Weapon bullets from the CHANGELOG block's WEAPONS section."""
+    """Weapon notes from the CHANGELOG block's WEAPONS section."""
     pos = page.find('id="changelog"')
     tail = page[pos:] if pos >= 0 else page
     m = WEAPON_HEADER.search(tail)
     if not m:
         return []
-    section = tail[m.end():]
-    # Stop at the next ALL-CAPS category header (e.g. MAPS &amp; MODES).
-    nxt = CATEGORY_HEADER.search(section)
-    if nxt:
-        section = section[: nxt.start()]
-    bullets = []
-    for li in re.findall(r"<li[^>]*>(.*?)</li>", section, re.S):
-        text = strip_tags(li)
-        if len(text) < 10:
+    parser = _WeaponSection()
+    # Start inside the header's <p>; feed a bounded slice of the page.
+    parser.feed(tail[m.end(): m.end() + 400_000])
+    parser.close()
+    return parser.notes[:MAX_BULLETS]
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def load_weapon_names() -> dict[str, str]:
+    """Normalised gun name/id -> weapon id, from data/weapons.json."""
+    try:
+        weapons = json.loads(WEAPONS_PATH.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+    names: dict[str, str] = {}
+    for w in weapons if isinstance(weapons, list) else []:
+        if not isinstance(w, dict) or not isinstance(w.get("id"), str):
             continue
-        bullets.append(text[:MAX_BULLET_CHARS])
-        if len(bullets) >= MAX_BULLETS:
-            break
-    return bullets
+        wid = w["id"]
+        for key in (_norm(str(w.get("name", ""))), _norm(wid)):
+            if len(key) >= 3:
+                names.setdefault(key, wid)
+    return names
+
+
+def weapons_named(text: str, names: dict[str, str]) -> list[str] | None:
+    """Ids of the guns a note names. Matches runs of 1-3 words, so "MK1 MOD 0",
+    "Mk 24", "M/60" and "SV-98" all find their gun."""
+    tokens = [_norm(t) for t in re.findall(r"[A-Za-z0-9]+(?:[-/.][A-Za-z0-9]+)*", text)]
+    found: list[str] = []
+    for i in range(len(tokens)):
+        for n in (1, 2, 3):
+            key = "".join(tokens[i : i + n])
+            wid = names.get(key)
+            if wid and wid not in found:
+                found.append(wid)
+    return found or None
 
 
 def extract_title_and_date(page: str, version: tuple[int, ...]) -> tuple[str, str]:
@@ -193,7 +348,8 @@ def extract_title_and_date(page: str, version: tuple[int, ...]) -> tuple[str, st
         anchor = title_pos if title_pos >= 0 else 0
         _, iso = min(dates, key=lambda item: abs(item[0] - anchor))
         try:
-            date_label = datetime.fromisoformat(iso).strftime("%-d %b %Y")
+            dt = datetime.fromisoformat(iso)
+            date_label = f"{dt.day} {dt:%b %Y}"
         except ValueError:
             date_label = ""
     return title, date_label
@@ -212,13 +368,15 @@ def build_changelog(known_version_id: str | None) -> dict | None:
     title, date_label = extract_title_and_date(page, version)
     bullets = extract_bullets(page)
     if not bullets:
+        print(f"changelog: no weapon notes found in {dotted}", file=sys.stderr)
         bullets = ["Weapon-facing notes not detected — read the full patch notes."]
+    names = load_weapon_names()
     return {
         "id": dotted,
         "title": title,
         "dateLabel": date_label,
         "url": slug_to_url(version_to_slug(version)),
-        "bullets": [{"text": b, "weapons": None} for b in bullets],
+        "bullets": [{"text": b, "weapons": weapons_named(b, names)} for b in bullets],
     }
 
 

@@ -6,6 +6,15 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
+# Keep a log of every run (git ignores *.log). The user journal is not
+# readable on this host, so without this a failed step leaves no trace.
+LOG="$ROOT/data/refresh.log"
+if [ -f "$LOG" ]; then
+  tail -n 2000 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+fi
+exec > >(tee -a "$LOG") 2>&1
+echo "===== refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
 /usr/bin/python3 scripts/refresh_data.py
 
 if ! /usr/bin/git rev-parse --is-inside-work-tree >/dev/null 2>&1; then

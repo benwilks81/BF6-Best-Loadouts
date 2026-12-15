@@ -21,7 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/styles.css?v=20261215a" />
+    <link rel="stylesheet" href="./css/styles.css?v=20261215b" />
   </head>
   <body class="page-gun">
     <div class="fx-scan" aria-hidden="true"></div>
@@ -67,6 +67,14 @@
           </div>
           <ul class="weapon-stat-list" id="weaponMeta"></ul>
         </header>
+
+        <section class="gun-patch" id="gunPatch" aria-labelledby="gunPatchTitle" hidden>
+          <div class="patch-strip-head">
+            <h2 id="gunPatchTitle">Changed in the latest update</h2>
+            <a class="changelog-link" id="gunPatchLink" href="#" target="_blank" rel="noopener noreferrer">Full patch notes</a>
+          </div>
+          <ul class="changelog-list" id="gunPatchList"></ul>
+        </section>
 
         <section class="levels levels-bar" aria-label="Your levels">
           <h2>Your levels</h2>
@@ -143,6 +151,6 @@
     <script src="./js/weapon-common.js?v=20261215a"></script>
     <script src="./js/stats.js?v=20260926b"></script>
     <script src="./js/optimizer.js?v=20261114a"></script>
-    <script src="./js/app.js?v=20261215a"></script>
+    <script src="./js/app.js?v=20261215b"></script>
   </body>
 </html>

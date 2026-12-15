@@ -21,7 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/styles.css?v=20261215a" />
+    <link rel="stylesheet" href="./css/styles.css?v=20261215b" />
   </head>
   <body class="page-home">
     <div class="fx-scan" aria-hidden="true"></div>
@@ -45,20 +45,25 @@
         </div>
       </header>
 
+      <section class="patch-strip" id="changelog" aria-labelledby="patchTitle" hidden>
+        <div class="patch-strip-head">
+          <h2 id="patchTitle">Latest weapon changes</h2>
+          <p class="patch-strip-meta" id="changelogPatch"></p>
+          <a class="changelog-link" id="changelogLink" href="#" target="_blank" rel="noopener noreferrer">Full patch notes</a>
+        </div>
+        <ul class="changelog-list" id="changelogList"></ul>
+        <details class="patch-more" id="changelogMore" hidden>
+          <summary id="changelogMoreLabel">Show all weapon notes</summary>
+          <ul class="changelog-list" id="changelogMoreList"></ul>
+        </details>
+      </section>
+
       <nav class="class-nav" id="classNav" aria-label="Weapon classes"></nav>
 
       <div class="gun-groups" id="gunGroups">
         <p class="status">Loading guns…</p>
       </div>
 
-      <aside class="changelog" id="changelog" aria-label="Latest weapon changes">
-        <div class="changelog-head">
-          <h2>Latest weapon changes</h2>
-          <p class="changelog-patch" id="changelogPatch"></p>
-        </div>
-        <ul class="changelog-list" id="changelogList"></ul>
-        <a class="changelog-link" id="changelogLink" href="#" target="_blank" rel="noopener noreferrer">Full patch notes</a>
-      </aside>
 
       <p class="credit">
         Data from
@@ -73,6 +78,6 @@
     <script src="./js/embedded-data.js?v=20261114a"></script>
     <script src="./js/first-seen.js?v=20261215a"></script>
     <script src="./js/weapon-common.js?v=20261215a"></script>
-    <script src="./js/home.js?v=20261215a"></script>
+    <script src="./js/home.js?v=20261215b"></script>
   </body>
 </html>

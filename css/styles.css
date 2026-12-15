@@ -2451,3 +2451,63 @@ body::before {
     flex-shrink: 1;
   }
 }
+
+/* ---------- Patch notes: strip at the top of home, per-gun box on gun pages ---------- */
+
+.patch-strip,
+.gun-patch {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(180deg, rgba(14, 19, 26, 0.96), rgba(8, 11, 15, 0.98));
+}
+
+.patch-strip[hidden],
+.gun-patch[hidden],
+.patch-more[hidden] {
+  display: none;
+}
+
+.patch-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+}
+
+.patch-strip-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.patch-strip-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.patch-strip-head .changelog-link {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+.patch-strip .changelog-list li,
+.gun-patch .changelog-list li {
+  font-size: 0.88rem;
+}
+
+.patch-more summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.patch-more[open] summary {
+  margin-bottom: 0.5rem;
+}

@@ -16,7 +16,12 @@
     changelogPatch: document.getElementById('changelogPatch'),
     changelogList: document.getElementById('changelogList'),
     changelogLink: document.getElementById('changelogLink'),
+    changelogMore: document.getElementById('changelogMore'),
+    changelogMoreLabel: document.getElementById('changelogMoreLabel'),
+    changelogMoreList: document.getElementById('changelogMoreList'),
   };
+  // Notes shown before "Show all": fewer on phones so the guns stay near the top.
+  const PATCH_PREVIEW = window.matchMedia('(max-width: 640px)').matches ? 2 : 4;
 
   // Old links used index.html?gun=<id>; send them to the gun page.
   const legacyGun = new URLSearchParams(location.search).get('gun');
@@ -227,13 +232,16 @@
       els.changelog.hidden = true;
       return;
     }
+    const notes = log.bullets.map((b) => String(b?.text ?? '').slice(0, 300)).filter(Boolean);
+    const item = (text) => `<li>${esc(text)}</li>`;
+    els.changelog.hidden = false;
     els.changelogPatch.textContent = `${log.title}${log.dateLabel ? ` · ${log.dateLabel}` : ''}`;
     els.changelogLink.href = log.url;
-    els.changelogList.innerHTML = log.bullets
-      .map((b) => String(b?.text ?? '').slice(0, 180))
-      .filter(Boolean)
-      .map((text) => `<li>${esc(text)}</li>`)
-      .join('');
+    els.changelogList.innerHTML = notes.slice(0, PATCH_PREVIEW).map(item).join('');
+    const rest = notes.slice(PATCH_PREVIEW);
+    els.changelogMore.hidden = rest.length === 0;
+    els.changelogMoreLabel.textContent = `Show all ${notes.length} weapon notes`;
+    els.changelogMoreList.innerHTML = rest.map(item).join('');
   }
 
   function renderDataAge(iso) {

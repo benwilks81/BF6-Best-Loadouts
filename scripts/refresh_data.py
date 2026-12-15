@@ -219,12 +219,16 @@ def validate_changelog(data: Any) -> dict:
     if not isinstance(log.get("dateLabel", ""), str):
         raise ValueError("changelog.dateLabel invalid")
     bullets = require_list(log.get("bullets"), "changelog.bullets")
-    if not bullets or len(bullets) > 12:
+    if not bullets or len(bullets) > 60:
         raise ValueError("changelog.bullets out of range")
     for b in bullets:
         obj = require_mapping(b, "changelog bullet")
-        if not isinstance(obj.get("text"), str) or not obj["text"] or len(obj["text"]) > 200:
+        if not isinstance(obj.get("text"), str) or not obj["text"] or len(obj["text"]) > 300:
             raise ValueError("changelog bullet text invalid")
+        weapons = obj.get("weapons")
+        if weapons is not None:
+            for wid in require_list(weapons, "changelog bullet weapons")[:20]:
+                require_id(wid, "changelog bullet weapons")
     return log
 
 

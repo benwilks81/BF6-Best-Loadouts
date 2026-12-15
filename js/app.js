@@ -107,6 +107,10 @@
     weaponClass: document.getElementById('weaponClass'),
     weaponNew: document.getElementById('weaponNew'),
     weaponAdded: document.getElementById('weaponAdded'),
+    gunPatch: document.getElementById('gunPatch'),
+    gunPatchTitle: document.getElementById('gunPatchTitle'),
+    gunPatchLink: document.getElementById('gunPatchLink'),
+    gunPatchList: document.getElementById('gunPatchList'),
     weaponImage: document.getElementById('weaponImage'),
     weaponImageFallback: document.getElementById('weaponImageFallback'),
     weaponFallbackClass: document.getElementById('weaponFallbackClass'),
@@ -207,9 +211,31 @@
     );
   }
 
-  function renderChangelog() {
+  function latestChangelog() {
     const fetched = typeof BF6_DATA !== 'undefined' ? BF6_DATA?.changelog : null;
-    const log = isUsableChangelog(fetched) ? fetched : FALLBACK_CHANGELOG;
+    return isUsableChangelog(fetched) ? fetched : FALLBACK_CHANGELOG;
+  }
+
+  // Notes from the latest patch that name this gun (tagged by scripts/fetch_changelog.py).
+  function renderGunPatch(weapon) {
+    if (!els.gunPatch || !els.gunPatchList) return;
+    const log = latestChangelog();
+    const notes = (Array.isArray(log.bullets) ? log.bullets : [])
+      .filter((b) => Array.isArray(b?.weapons) && b.weapons.includes(weapon.id))
+      .map((b) => String(b.text ?? '').slice(0, 300))
+      .filter(Boolean);
+    els.gunPatch.hidden = notes.length === 0;
+    if (!notes.length) {
+      els.gunPatchList.innerHTML = '';
+      return;
+    }
+    els.gunPatchTitle.textContent = `${weapon.name} changes in ${log.title}${log.dateLabel ? ` · ${log.dateLabel}` : ''}`;
+    els.gunPatchLink.href = log.url;
+    els.gunPatchList.innerHTML = notes.map((text) => `<li>${escapeHtml(text)}</li>`).join('');
+  }
+
+  function renderChangelog() {
+    const log = latestChangelog();
     if (!els.changelogList) return;
 
     if (els.changelogPatch) {
@@ -1044,6 +1070,7 @@
     showWeaponVisual(weapon);
     renderWeaponStats(weapon);
     renderWeaponUnlockNote(weapon);
+    renderGunPatch(weapon);
     renderSpreadViz(weapon);
 
     const key = cacheKey(weapon.id);
