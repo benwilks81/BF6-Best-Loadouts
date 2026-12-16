@@ -1,0 +1,7 @@
+# Railway sets PORT; 8080 is the fallback for a local docker run.
+:{$PORT:8080} {
+	root * /srv
+	encode gzip
+	respond /favicon.ico 204
+	file_server
+}
