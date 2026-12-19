@@ -1,6 +1,6 @@
 {
   "source": "https://app.battlefieldmeta.gg/api",
-  "fetchedAt": "2026-12-18T03:15:43+00:00",
+  "fetchedAt": "2026-12-19T03:15:42+00:00",
   "attachmentUnlockCap": 50,
   "playerMaxLevel": null,
   "weaponMasteryMax": null,
@@ -6470,36 +6470,129 @@
       "unlockAtPlayerLevel": 1,
       "attachments": {
         "muzzle": {
-          "none": 0
+          "none": 0,
+          "flash_hider": 0,
+          "sp_brake": 2,
+          "std_supp": 6,
+          "compensator": 9,
+          "cqb_supp": 13,
+          "linear_comp": 15,
+          "long_supp": 18,
+          "dp_brake": 22,
+          "light_supp": 24,
+          "flash_comp": 27,
+          "hybrid_supp_l": 31,
+          "comp_brake": 33,
+          "hybrid_supp_s": 36,
+          "hybrid_supp_k": 40
         },
         "barrel": {
           "none": 0,
-          "basic": 0
+          "short": 0,
+          "extended": 8,
+          "basic": 20,
+          "light": 35
         },
         "grip": {
-          "none": 0
+          "none": 0,
+          "underslung_mount": 0,
+          "fold_vert": 1,
+          "fold_stubby": 3,
+          "adj_angled": 5,
+          "bipod": 7,
+          "bipod_sr": 7,
+          "slim_handstop": 10,
+          "ribbed_stubby": 12,
+          "alloy_vert": 14,
+          "slim_angled": 16,
+          "slim_angled_interdictor": 16,
+          "slim_angled_smg": 16,
+          "slim_angled_sr": 16,
+          "ptt_grip_pod": 19,
+          "full_angled": 21,
+          "full_angled_sr": 21,
+          "canted_stubby": 23,
+          "ribbed_vert": 25,
+          "6h64_vert": 28,
+          "6h64_vert_db12": 28,
+          "6h64_vert_ks18k": 28,
+          "6h64_vert_svk86": 28,
+          "6h64_vert_vssm": 28,
+          "stipp_stubby": 30,
+          "stipp_stubby_db12": 30,
+          "stipp_stubby_ks18k": 30,
+          "stipp_stubby_svk86": 30,
+          "stipp_stubby_vssm": 30,
+          "qd_grip_pod": 32,
+          "qd_grip_pod_sr": 32,
+          "classic_vert": 34,
+          "classic_vert_db12": 34,
+          "classic_vert_ks18k": 34,
+          "classic_vert_svk86": 34,
+          "classic_vert_vssm": 34,
+          "lp_stubby": 37,
+          "lp_stubby_db12": 37,
+          "lp_stubby_ks18k": 37,
+          "lp_stubby_sr": 37,
+          "lp_stubby_svk86": 37,
+          "lp_stubby_vssm": 37,
+          "rubberized_vert": 37,
+          "classic_grip_pod": 39,
+          "classic_grip_pod_sr": 39
         },
         "laser": {
-          "none": 0
+          "none": 0,
+          "5mw_red": 4,
+          "5mw_green": 11,
+          "50mw_violet": 17,
+          "50mw_green": 26,
+          "50mw_blue": 33,
+          "120mw_blue": 38
         },
         "light": {
-          "none": 0
+          "none": 0,
+          "flashlight": 7,
+          "hip_taclight": 20,
+          "ads_taclight": 31
         },
         "sight": {
-          "iron": 0
+          "iron": 0,
+          "var_low": 0,
+          "std_optic": 1,
+          "var_high": 5,
+          "therm_hyb": 39
         },
         "mag": {
-          "default": 0
+          "default": 0,
+          "20_rnd": 0,
+          "15_rnd": 8,
+          "20_fast": 16,
+          "25_rnd": 24,
+          "25_fast": 32,
+          "30_rnd": 40
         },
         "ammo": {
-          "standard": 0
+          "standard": 0,
+          "penetration": 4,
+          "lightweight": 14,
+          "frangible": 26,
+          "hollow_pt": 34
         },
         "ergo": {
-          "none": 0
+          "none": 0,
+          "mag_catch": 1,
+          "mag_flare": 11,
+          "match_trigger": 17,
+          "rail_cover": 23,
+          "buffer": 29
         }
       },
-      "challengeAttachments": {},
-      "attachmentLevelsKnown": false
+      "challengeAttachments": {
+        "grip": [
+          "actuated_module"
+        ]
+      },
+      "attachmentLevelsKnown": true
     },
     "elr40": {
       "metaId": "elr-40",
@@ -6682,11 +6775,11 @@
   "unmappedSample": [
     [
       "scope:GRIM 1.50X:therm_1_5",
-      57
+      58
     ],
     [
       "scope:PAS-35 3.00X:therm_3",
-      57
+      58
     ],
     [
       "scope:TS-HD 6.00X:therm_6",
